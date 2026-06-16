@@ -1,0 +1,112 @@
+{
+  "name": "build-checker",
+  "displayName": "Build Checker",
+  "description": "Build checker untuk Flutter, Android, dan web project",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CHANGE_ME/build-checker"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "files": [
+    "out/**/*.js",
+    "media/icon.png",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "buildChecker.runBuild",
+        "title": "Build Checker: Run Build",
+        "icon": "$(play)"
+      },
+      {
+        "command": "buildChecker.toggleWatch",
+        "title": "Build Checker: Toggle Watch Mode",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "buildChecker.clearHistory",
+        "title": "Build Checker: Clear History",
+        "icon": "$(trash)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "buildChecker",
+          "title": "Build Checker",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "buildChecker": [
+        {
+          "id": "buildChecker.history",
+          "name": "Build History"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "buildChecker.runBuild",
+          "when": "view == buildChecker.history",
+          "group": "navigation"
+        },
+        {
+          "command": "buildChecker.toggleWatch",
+          "when": "view == buildChecker.history",
+          "group": "navigation"
+        },
+        {
+          "command": "buildChecker.clearHistory",
+          "when": "view == buildChecker.history",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Build Checker",
+      "properties": {
+        "buildChecker.customCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Override command build manual. Kosongkan untuk auto-detect."
+        },
+        "buildChecker.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "Debounce delay (ms) untuk watch mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.4.0"
+  }
+}
